@@ -59,8 +59,6 @@ func (c *Cache) reapLoop(){
 
 	for range ticker.C {
 		c.mutex.Lock()
-		defer c.mutex.Unlock()
-
 		now := time.Now()
 
 		for key,entry := range c.entries {
@@ -68,5 +66,6 @@ func (c *Cache) reapLoop(){
 				delete(c.entries, key)
 			}
 		}
+		c.mutex.Unlock()
 	}
 }
